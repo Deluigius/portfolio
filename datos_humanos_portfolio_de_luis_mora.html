@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DATOS HUMANOS. | Luis Mora — Data Science &amp; Analytics</title>
+  <meta name="description" content="Portfolio de Análisis y Ciencia de Datos de Luis Mora con un enfoque a las problemáticas reales y soluciones humanas." />
+
+  <!-- Tipografías geométricas limpias fieles a Adobe Portfolio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#222222',
+            bgSurface: '#2A2A2A',
+            bgElevated: '#323232',
+            borderSubtle: '#3A3A3A',
+            titleGray: '#D4D4D4',
+            bodyGray: '#C4C4C4',
+            mutedGray: '#9A9A9A',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Estilos base y transiciones suaves entre vistas */
+    body {
+      background-color: #222222;
+      color: #C4C4C4;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Botón píldora blanco exacto de la portada */
+    .pill-btn-primary {
+      background-color: #FFFFFF;
+      color: #1A1A1A;
+      border-radius: 9999px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  box-shadow 0.22s ease;
+    }
+
+    .pill-btn-primary:hover {
+      background-color: #F2F2F2;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    .pill-btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Botón píldora secundario oscuro con borde sutil */
+    .pill-btn-secondary {
+      background-color: #2E2E2E;
+      color: #E5E5E5;
+      border: 1px solid #444444;
+      border-radius: 9999px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn-secondary:hover {
+      background-color: #3A3A3A;
+      border-color: #666666;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Íconos sociales circulares */
+    .social-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      background-color: #333333;
+      color: #D4D4D4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.22s ease;
+    }
+
+    .social-circle:hover {
+      background-color: #FFFFFF;
+      color: #222222;
+      transform: translateY(-2px);
+    }
+
+    /* Animación de entrada de vista */
+    .view-section {
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.32s ease, transform 0.32s ease;
+    }
+
+    .view-section.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .view-section.active-flex {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Tarjetas de proyecto */
+    .project-card {
+      background-color: #292929;
+      border: 1px solid #383838;
+      border-radius: 1.25rem;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: #5C5C5C;
+      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Scrollbar discreta */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1C1C1C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3E3E3E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #555555;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-white selection:text-[#222222]">
+
+  <!-- ===================================================================== -->
+  <!-- BARRA SUPERIOR DE NAVEGACIÓN (Visible en sub-vistas: Proyectos / CV)  -->
+  <!-- ===================================================================== -->
+  <header id="top-navbar" class="hidden sticky top-0 z-40 w-full bg-[#222222]/90 backdrop-blur-md border-b border-[#333333]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Marca / Volver al inicio -->
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="font-display font-extrabold text-sm sm:text-base tracking-wider text-[#D4D4D4] hover:text-white transition-colors text-left"
+      >
+        DATOS HUMANOS.
+      </button>
+
+      <!-- Navegación entre vistas -->
+      <nav class="flex items-center gap-2 sm:gap-3" aria-label="Navegación principal">
+        <button
+          type="button"
+          onclick="navigateTo('home')"
+          data-nav="home"
+          class="nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#B5B5B5] hover:text-white transition-colors"
+        >
+          Inicio
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('projects')"
+          data-nav="projects"
+          class="nav-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all"
+        >
+          Mis proyectos
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('cv')"
+          data-nav="cv"
+          class="nav-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all"
+        >
+          Mi Currículum
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 1: PORTADA EXACTA (Réplica fiel de Adobe Portfolio)              -->
+  <!-- ===================================================================== -->
+  <main id="view-home" class="view-section active-flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+    <div class="w-full max-w-3xl mx-auto flex flex-col items-center">
+
+      <!-- Indicador discreto de disponibilidad laboral (Recruiter-ready) -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#2B2B2B] border border-[#3E3E3E] text-xs font-medium text-[#D6D6D6] mb-7">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+        </span>
+        <span>Disponible &bull; Data Analyst &amp; Data Scientist (Remoto / Híbrido)</span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1
+        class="font-display font-extrabold uppercase text-[#D2D2D2] tracking-[0.03em] leading-none mb-5 select-none"
+        style="font-size: clamp(2.35rem, 6.2vw, 4.35rem);"
+      >
+        DATOS HUMANOS.
+      </h1>
+
+      <!-- Subtítulo / Manifiesto -->
+      <p class="text-[#C8C8C8] text-sm sm:text-base md:text-[1.05rem] font-normal leading-relaxed max-w-[630px] mb-11">
+        Mi nombre es Luis Mora y este es mi Portfolio de Análisis y Ciencia de Datos con un enfoque a las problemáticas reales y soluciones humanas (sin embargo, con una pizca de IA).
+      </p>
+
+      <!-- Columna de Botones Píldora Blancos (Sin "Mi portfolio") -->
+      <div class="flex flex-col items-center gap-5 w-full max-w-[230px] mb-11">
+        <button
+          type="button"
+          onclick="navigateTo('projects')"
+          class="pill-btn-primary w-full py-3.5 px-8 text-[0.95rem] cursor-pointer"
+        >
+          Mis proyectos
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateTo('cv')"
+          class="pill-btn-primary w-full py-3.5 px-8 text-[0.95rem] cursor-pointer"
+        >
+          Mi Currículum
+        </button>
+      </div>
+
+      <!-- Fila de Redes Sociales (LinkedIn, Instagram, GitHub) + Contacto directo -->
+      <div class="flex items-center justify-center gap-3.5" aria-label="Redes sociales y contacto de Luis Mora">
+        <!-- LinkedIn -->
+        <a
+          href="https://www.linkedin.com/in/luis-mora-9bb189271/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn de Luis Mora"
+          title="LinkedIn"
+          class="social-circle"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+          </svg>
+        </a>
+
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/luishimora/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram de Luis Mora"
+          title="Instagram"
+          class="social-circle"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z" />
+          </svg>
+        </a>
+
+        <!-- GitHub -->
+        <a
+          href="https://github.com/Deluigius/portfolio"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub de Luis Mora"
+          title="GitHub"
+          class="social-circle"
+        >
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z" />
+          </svg>
+        </a>
+
+        <!-- Copiar Email rápido para reclutadores -->
+        <button
+          type="button"
+          onclick="copyHomeEmail()"
+          aria-label="Copiar correo electrónico luismora.mdp@gmail.com"
+          title="Copiar email: luismora.mdp@gmail.com"
+          class="social-circle cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Notificación flotante al copiar correo en portada -->
+      <p id="home-copy-toast" class="h-5 mt-3 text-xs font-medium text-emerald-400 opacity-0 transition-opacity duration-200">
+        Correo copiado: luismora.mdp@gmail.com
+      </p>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 2: MIS PROYECTOS (Conectado a tu carpeta de Google Drive)       -->
+  <!-- ===================================================================== -->
+  <section id="view-projects" class="view-section flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <!-- Encabezado de Sección -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#333333]">
+      <div>
+        <span class="inline-block text-xs uppercase tracking-[0.2em] text-[#9A9A9A] mb-2">
+          Ciencia de Datos • Machine Learning • BI
+        </span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-[#D8D8D8] tracking-wide uppercase">
+          MIS PROYECTOS.
+        </h2>
+        <p class="text-[#B8B8B8] text-sm sm:text-base mt-3 max-w-2xl leading-relaxed">
+          Selección de análisis exploratorios, modelos predictivos y visualizaciones orientadas a resolver problemáticas reales con impacto humano.
+        </p>
+      </div>
+
+      <!-- Enlaces directos al repositorio completo en Google Drive y GitHub -->
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="https://drive.google.com/drive/folders/16WxyBHYunwzKnqwaEgJOMltIn8bIvM_V"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-btn-primary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
+        >
+          <span>Carpeta completa en Drive</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+        <a
+          href="https://github.com/Deluigius/portfolio"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-btn-secondary px-5 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
+        >
+          <span>GitHub</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Filtros de categoría -->
+    <div class="flex flex-wrap items-center gap-2.5 my-8" id="project-filters">
+      <button
+        type="button"
+        data-filter="all"
+        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#1A1A1A] transition-all"
+      >
+        Todos (4)
+      </button>
+      <button
+        type="button"
+        data-filter="ml"
+        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#2D2D2D] text-[#CCCCCC] hover:bg-[#3A3A3A] transition-all"
+      >
+        Machine Learning
+      </button>
+      <button
+        type="button"
+        data-filter="eda"
+        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#2D2D2D] text-[#CCCCCC] hover:bg-[#3A3A3A] transition-all"
+      >
+        Análisis Exploratorio (EDA)
+      </button>
+      <button
+        type="button"
+        data-filter="bi"
+        class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#2D2D2D] text-[#CCCCCC] hover:bg-[#3A3A3A] transition-all"
+      >
+        Visualización &amp; BI
+      </button>
+    </div>
+
+    <!-- Grilla de Proyectos -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Se renderiza dinámicamente desde JS para soportar filtros y modal de detalle -->
+    </div>
+
+    <!-- Botón de regreso al inicio -->
+    <div class="mt-12 pt-8 border-t border-[#333333] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="pill-btn-secondary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+      >
+        <span>← Volver a la portada</span>
+      </button>
+      <button
+        type="button"
+        onclick="navigateTo('cv')"
+        class="pill-btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+      >
+        <span>Ver Mi Currículum →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- VISTA 3: MI CURRÍCULUM (Datos reales + enlace directo a tu PDF)       -->
+  <!-- ===================================================================== -->
+  <section id="view-cv" class="view-section flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-12 sm:py-16">
+    <!-- Cabecera del CV -->
+    <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6 sm:p-9 mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block text-xs uppercase tracking-[0.2em] text-[#9E9E9E] mb-2">
+            Perfil Profesional
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-[#E2E2E2] tracking-wide uppercase">
+            LUIS ANDRES MORA JARA
+          </h2>
+          <p class="text-sm sm:text-base font-semibold tracking-wider text-[#B5B5B5] uppercase mt-1.5">
+            Data Scientist &mdash; Data Analyst
+          </p>
+
+          <!-- Ubicación y Contacto -->
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mt-4 text-xs sm:text-sm text-[#B8B8B8]">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#9A9A9A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
+                <circle cx="12" cy="11" r="2.5" />
+              </svg>
+              Mar del Plata, Argentina
+            </span>
+
+            <button
+              type="button"
+              onclick="copyEmail()"
+              class="inline-flex items-center gap-1.5 hover:text-white transition-colors cursor-pointer"
+              title="Hacé clic para copiar el correo"
+            >
+              <svg class="w-4 h-4 text-[#9A9A9A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span id="email-text">luismora.mdp@gmail.com</span>
+              <span id="copy-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-[#3A3A3A] text-[#D8D8D8]">Copiar</span>
+            </button>
+
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-[#9A9A9A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
+              </svg>
+              223-6848396
+            </span>
+          </div>
+        </div>
+
+        <!-- Botón Píldora Blanco: Descargar / Ver PDF en Drive -->
+        <div class="shrink-0">
+          <a
+            href="https://drive.google.com/file/d/19wV83C1h8UOdBXiQC_aZ02FJrPnf_Xl-/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pill-btn-primary px-6 py-3.5 text-sm inline-flex items-center gap-2.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+            </svg>
+            <span>Ver / Descargar CV en PDF</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sobre mí -->
+      <div class="mt-7 pt-6 border-t border-[#383838]">
+        <h3 class="text-xs uppercase tracking-[0.18em] text-[#9A9A9A] font-semibold mb-2">
+          Sobre mí
+        </h3>
+        <p class="text-[#CCCCCC] text-sm sm:text-base leading-relaxed">
+          Apasionado y entusiasta por los datos, el Machine Learning y el análisis productivo. Autodidacta, siempre aprendiendo cosas nuevas. Me encanta conocer personas de diferentes culturas a través del entorno laboral para compartir ideas y conocimientos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Cuerpo del CV en 2 columnas -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Columna Principal (2/3): Experiencia & Formación -->
+      <div class="lg:col-span-2 space-y-6">
+
+        <!-- Experiencia Laboral -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6 sm:p-7">
+          <h3 class="font-display font-bold text-lg text-[#E0E0E0] uppercase tracking-wide mb-5 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            Experiencia Laboral
+          </h3>
+
+          <div class="relative pl-5 border-l border-[#444444]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="text-base sm:text-lg font-bold text-white">Data Collector</h4>
+              <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#333333] text-[#D0D0D0] w-fit">
+                2022 &ndash; 2023
+              </span>
+            </div>
+            <p class="text-sm font-medium text-[#A8A8A8] mt-0.5">Appen</p>
+            <p class="text-sm text-[#C4C4C4] mt-3 leading-relaxed">
+              Identificación y recopilación de datos específicos para transformarlos en información relevante en diversas plataformas digitales, incluyendo Google Maps, Facebook y YouTube.
+            </p>
+          </div>
+        </div>
+
+        <!-- Formación Académica y Certificaciones -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6 sm:p-7">
+          <h3 class="font-display font-bold text-lg text-[#E0E0E0] uppercase tracking-wide mb-5 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            Formación Académica &amp; Certificaciones
+          </h3>
+
+          <div class="space-y-6">
+            <div class="relative pl-5 border-l border-[#444444]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h4 class="text-base font-bold text-white">Carrera de Data Scientist</h4>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#333333] text-[#D0D0D0] w-fit">
+                  2023
+                </span>
+              </div>
+              <p class="text-sm text-[#B5B5B5] mt-0.5">Coderhouse &bull; <span class="text-[#E0E0E0] font-medium">Certificación obtenida</span></p>
+            </div>
+
+            <div class="relative pl-5 border-l border-[#444444]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h4 class="text-base font-bold text-white">Curso de Data Analyst</h4>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#333333] text-[#D0D0D0] w-fit">
+                  2022
+                </span>
+              </div>
+              <p class="text-sm text-[#B5B5B5] mt-0.5">Coderhouse &bull; <span class="text-[#E0E0E0] font-medium">Certificación obtenida</span></p>
+            </div>
+
+            <div class="relative pl-5 border-l border-[#444444]">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <h4 class="text-base font-bold text-white">Secundario Completo</h4>
+                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#333333] text-[#D0D0D0] w-fit">
+                  2013
+                </span>
+              </div>
+              <p class="text-sm text-[#B5B5B5] mt-0.5">Instituto Minerva &mdash; Orientación Ciencias Económicas y Contables</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Actividades Adicionales -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6 sm:p-7">
+          <h3 class="font-display font-bold text-lg text-[#E0E0E0] uppercase tracking-wide mb-3 flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-white"></span>
+            Actividades Adicionales
+          </h3>
+          <p class="text-sm text-[#C4C4C4] leading-relaxed">
+            Participación en trabajos colaborativos dentro de programas facultativos con equipos de más de 10 integrantes en el <strong class="text-white font-semibold">CECES</strong> (Facultad de Ciencias Económicas y Sociales, UNMDP).
+          </p>
+        </div>
+      </div>
+
+      <!-- Columna Lateral (1/3): Stack Técnico, Habilidades e Idiomas -->
+      <div class="space-y-6">
+        <!-- Herramientas y Tecnologías -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6">
+          <h3 class="font-display font-bold text-base text-[#E0E0E0] uppercase tracking-wide mb-4">
+            Stack Técnico
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Python</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">SQL</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">R</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Pandas</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">NumPy</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Scikit-learn</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Power BI</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Tableau</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Matplotlib</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Seaborn</span>
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#333333] text-[#E5E5E5] border border-[#444444]">Git &amp; GitHub</span>
+          </div>
+        </div>
+
+        <!-- Habilidades -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6">
+          <h3 class="font-display font-bold text-base text-[#E0E0E0] uppercase tracking-wide mb-4">
+            Habilidades
+          </h3>
+          <ul class="space-y-2.5 text-sm text-[#CCCCCC]">
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D0D0D0]"></span>
+              Solución de problemas
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D0D0D0]"></span>
+              Toma de decisiones
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D0D0D0]"></span>
+              Análisis productivo de datos
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#D0D0D0]"></span>
+              Trabajo en equipo multidisciplinario
+            </li>
+          </ul>
+        </div>
+
+        <!-- Idiomas -->
+        <div class="bg-[#292929] border border-[#383838] rounded-3xl p-6">
+          <h3 class="font-display font-bold text-base text-[#E0E0E0] uppercase tracking-wide mb-4">
+            Idiomas
+          </h3>
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[#E0E0E0] font-medium">Español</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#333333] text-[#BDBDBD]">Nativo</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[#E0E0E0] font-medium">Inglés</span>
+              <span class="text-xs px-2.5 py-1 rounded-full bg-[#333333] text-[#BDBDBD]">Intermedio</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie de navegación -->
+    <div class="mt-12 pt-8 border-t border-[#333333] flex flex-col sm:flex-row items-center justify-between gap-4">
+      <button
+        type="button"
+        onclick="navigateTo('home')"
+        class="pill-btn-secondary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+      >
+        <span>← Volver a la portada</span>
+      </button>
+      <button
+        type="button"
+        onclick="navigateTo('projects')"
+        class="pill-btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+      >
+        <span>Explorar Mis proyectos →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL DE DETALLE DE PROYECTO                                          -->
+  <!-- ===================================================================== -->
+  <div
+    id="project-modal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="bg-[#262626] border border-[#3F3F3F] rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button
+        type="button"
+        onclick="closeProjectModal()"
+        aria-label="Cerrar detalle"
+        class="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#333333] hover:bg-white hover:text-[#222222] text-[#CCCCCC] flex items-center justify-center transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modal-category" class="inline-block text-xs uppercase tracking-[0.18em] text-[#9E9E9E] mb-2"></span>
+      <h3 id="modal-title" class="font-display font-extrabold text-2xl sm:text-3xl text-white pr-10"></h3>
+
+      <div id="modal-tags" class="flex flex-wrap gap-2 my-4"></div>
+
+      <div class="space-y-4 text-sm sm:text-base text-[#CCCCCC] leading-relaxed mt-5">
+        <div class="bg-[#2E2E2E] rounded-2xl p-4 border border-[#3B3B3B]">
+          <h4 class="text-xs uppercase tracking-wider text-[#9A9A9A] font-semibold mb-1">Problemática &amp; Objetivo</h4>
+          <p id="modal-problem"></p>
+        </div>
+
+        <div class="bg-[#2E2E2E] rounded-2xl p-4 border border-[#3B3B3B]">
+          <h4 class="text-xs uppercase tracking-wider text-[#9A9A9A] font-semibold mb-1">Metodología &amp; Enfoque Humano</h4>
+          <p id="modal-approach"></p>
+        </div>
+
+        <div class="bg-[#2B332E] rounded-2xl p-4 border border-emerald-500/30">
+          <h4 class="text-xs uppercase tracking-wider text-emerald-400 font-semibold mb-1">Hallazgos Clave &amp; Impacto</h4>
+          <p id="modal-insights" class="text-[#E5E5E5]"></p>
+        </div>
+      </div>
+
+      <div class="mt-7 flex flex-wrap items-center justify-end gap-3">
+        <button
+          type="button"
+          onclick="closeProjectModal()"
+          class="pill-btn-secondary px-5 py-2.5 text-sm"
+        >
+          Cerrar
+        </button>
+        <a
+          id="modal-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pill-btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-2"
+        >
+          <span id="modal-link-label">Abrir en Drive / Colab</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE NAVEGACIÓN, PROYECTOS E INTERACCIÓN                         -->
+  <!-- ===================================================================== -->
+  <script>
+    // Catálogo de proyectos reales de tu carpeta de Google Drive con hallazgos orientados a negocio
+    const PROJECTS = [
+      {
+        id: 'spotify',
+        title: 'Análisis y Predicción en Spotify',
+        subtitle: 'Proyecto Spotify.ipynb',
+        categories: ['ml', 'eda'],
+        categoryLabel: 'Machine Learning • EDA',
+        summary: 'Análisis exploratorio de características acústicas (danceability, energy, valence, tempo) y entrenamiento de modelos predictivos para estimar la popularidad musical.',
+        keyInsight: 'La energía, bailabilidad y el año de lanzamiento explican la mayor varianza de popularidad, permitiendo segmentar perfiles de audiencia y optimizar recomendaciones de catálogo.',
+        problem: 'Comprender qué atributos musicales y patrones temporales impulsan la popularidad de una canción en plataformas de streaming y evaluar si es posible predecirla mediante algoritmos de aprendizaje automático.',
+        approach: 'Limpieza de datos, ingeniería de características, análisis de correlaciones con Seaborn/Matplotlib y comparación de modelos de regresión y clasificación en Scikit-learn.',
+        tags: ['Python', 'Pandas', 'Scikit-learn', 'Seaborn', 'Colab'],
+        url: 'https://drive.google.com/drive/folders/16WxyBHYunwzKnqwaEgJOMltIn8bIvM_V',
+        linkLabel: 'Abrir carpeta en Google Drive'
+      },
+      {
+        id: 'boardgames',
+        title: 'Análisis de Juegos de Mesa',
+        subtitle: 'Juegos de mesa.ipynb',
+        categories: ['eda'],
+        categoryLabel: 'Análisis Exploratorio',
+        summary: 'Estudio estadístico sobre mecánicas, nivel de complejidad, duración de partida y valoración de la comunidad para descubrir qué hace memorable a un juego de mesa.',
+        keyInsight: 'Se detectó una correlación positiva entre complejidad media-alta y retención de valoración en nichos dedicados, mientras que los juegos familiares lideran volumen con partidas menores a 60 minutos.',
+        problem: 'Identificar la relación entre la complejidad de reglas, el tiempo de juego y la satisfacción de los jugadores dentro de miles de títulos catalogados.',
+        approach: 'Exploración multivariada con Python, segmentación por categorías y mecánicas, y visualización de distribuciones y tendencias históricas de puntuación.',
+        tags: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'EDA'],
+        url: 'https://drive.google.com/drive/folders/16WxyBHYunwzKnqwaEgJOMltIn8bIvM_V',
+        linkLabel: 'Abrir carpeta en Google Drive'
+      },
+      {
+        id: 'taxis',
+        title: 'Movilidad Urbana y Flujo de Taxis',
+        subtitle: 'Proyecto Taxis',
+        categories: ['bi', 'eda'],
+        categoryLabel: 'Visualización & BI',
+        summary: 'Análisis temporal y geoespacial de viajes, demanda horaria, distancias y tarifas para optimizar decisiones operativas en transporte urbano.',
+        keyInsight: 'Identificación de picos críticos de demanda entre franjas horarias laborales y nocturnas, revelando oportunidades de redistribución de flota para reducir tiempos de espera.',
+        problem: 'Detectar cuellos de botella horarios, zonas de alta demanda y variaciones tarifarias que impactan tanto en la experiencia del pasajero como en la eficiencia del servicio.',
+        approach: 'Procesamiento y estructuración de registros de viajes, cálculo de KPIs operativos y construcción de tableros visuales claros orientados a la toma de decisiones.',
+        tags: ['Python', 'SQL', 'Power BI', 'Análisis Geoespacial'],
+        url: 'https://drive.google.com/drive/folders/10bjq68ZlZsFq2GelYMsxizWfABsf47fW',
+        linkLabel: 'Ver carpeta Proyecto Taxis'
+      },
+      {
+        id: 'hiv',
+        title: 'Indicadores Epidemiológicos y Salud (HIV)',
+        subtitle: 'Proyecto HIV',
+        categories: ['eda', 'bi'],
+        categoryLabel: 'Impacto Humano • BI',
+        summary: 'Análisis con enfoque humano sobre evolución temporal e indicadores sociodemográficos vinculados al VIH para comunicar hallazgos claros y accesibles.',
+        keyInsight: 'Visualización de brechas geográficas y etarias en el diagnóstico temprano, sintetizando series históricas en indicadores accionables para campañas de prevención.',
+        problem: 'Transformar series estadísticas sanitarias complejas en información comprensible que permita visibilizar brechas de prevención, diagnóstico y seguimiento.',
+        approach: 'Curaduría de fuentes oficiales, análisis comparativo por región y franja etaria, y diseño de visualizaciones centradas en la claridad narrativa.',
+        tags: ['Python', 'Pandas', 'Tableau', 'Estadística Aplicada'],
+        url: 'https://drive.google.com/drive/folders/1yL9U9iNqJcrDzsCYgsDgwZEzhuS2Z8Vb',
+        linkLabel: 'Ver carpeta Proyecto HIV'
+      }
+    ];
+
+    let currentFilter = 'all';
+
+    // Renderizar tarjetas de proyectos
+    function renderProjects(filter = 'all') {
+      const grid = document.getElementById('projects-grid');
+      if (!grid) return;
+
+      const filtered = filter === 'all'
+        ? PROJECTS
+        : PROJECTS.filter(p => p.categories.includes(filter));
+
+      grid.innerHTML = filtered.map(project => `
+        <article class="project-card p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#9E9E9E]">
+                ${project.categoryLabel}
+              </span>
+              <span class="text-xs text-[#888888] font-mono">${project.subtitle}</span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">
+              ${project.title}
+            </h3>
+
+            <p class="text-sm text-[#C0C0C0] leading-relaxed mb-4">
+              ${project.summary}
+            </p>
+
+            <div class="bg-[#232825] border border-emerald-500/25 rounded-2xl p-3.5 mb-5">
+              <span class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+                Hallazgo clave
+              </span>
+              <p class="text-xs text-[#DCDCDC] leading-relaxed">
+                ${project.keyInsight}
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${project.tags.map(tag => `
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-[#333333] text-[#D4D4D4] border border-[#424242]">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-[#363636]">
+              <button
+                type="button"
+                onclick="openProjectModal('${project.id}')"
+                class="pill-btn-primary px-4 py-2 text-xs cursor-pointer"
+              >
+                Ver detalle
+              </button>
+
+              <a
+                href="${project.url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-btn-secondary px-4 py-2 text-xs inline-flex items-center gap-1.5"
+              >
+                <span>Abrir en Drive</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7V16" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Manejo de filtros
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          if (b.dataset.filter === currentFilter) {
+            b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#1A1A1A] transition-all';
+          } else {
+            b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#2D2D2D] text-[#CCCCCC] hover:bg-[#3A3A3A] transition-all';
+          }
+        });
+        renderProjects(currentFilter);
+      });
+    });
+
+    // Navegación entre vistas (Portada / Mis proyectos / Mi Currículum)
+    function navigateTo(viewName, updateHash = true) {
+      const views = {
+        home: document.getElementById('view-home'),
+        projects: document.getElementById('view-projects'),
+        cv: document.getElementById('view-cv'),
+      };
+      const navbar = document.getElementById('top-navbar');
+
+      Object.values(views).forEach(el => {
+        if (!el) return;
+        el.classList.remove('active', 'active-flex');
+      });
+
+      const target = views[viewName] || views.home;
+      if (viewName === 'home') {
+        target.classList.add('active-flex');
+        navbar.classList.add('hidden');
+      } else {
+        target.classList.add('active');
+        navbar.classList.remove('hidden');
+      }
+
+      // Actualizar estado activo en la barra superior
+      document.querySelectorAll('.nav-link').forEach(link => {
+        const isCurrent = link.dataset.nav === viewName;
+        if (link.dataset.nav === 'home') {
+          link.className = 'nav-link px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium text-[#B5B5B5] hover:text-white transition-colors';
+        } else if (isCurrent) {
+          link.className = 'nav-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-white text-[#1A1A1A] transition-all';
+        } else {
+          link.className = 'nav-link px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#2E2E2E] text-[#D4D4D4] hover:bg-[#3B3B3B] transition-all';
+        }
+      });
+
+      if (updateHash) {
+        const hashMap = { home: '', projects: '#proyectos', cv: '#curriculum' };
+        const targetHash = hashMap[viewName] || '';
+        try {
+          if (targetHash) {
+            window.location.hash = targetHash;
+          } else if (window.location.hash) {
+            history.replaceState(null, '', '#');
+          }
+        } catch (err) {
+          // Ignorar restricciones de History API en iframes o entornos blob:
+        }
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Modal de detalle de proyecto
+    function openProjectModal(projectId) {
+      const project = PROJECTS.find(p => p.id === projectId);
+      if (!project) return;
+
+      document.getElementById('modal-category').textContent = project.categoryLabel;
+      document.getElementById('modal-title').textContent = project.title;
+      document.getElementById('modal-problem').textContent = project.problem;
+      document.getElementById('modal-approach').textContent = project.approach;
+      document.getElementById('modal-insights').textContent = project.keyInsight;
+      document.getElementById('modal-link').href = project.url;
+      document.getElementById('modal-link-label').textContent = project.linkLabel;
+
+      document.getElementById('modal-tags').innerHTML = project.tags.map(tag => `
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#333333] text-[#E0E0E0] border border-[#454545]">
+          ${tag}
+        </span>
+      `).join('');
+
+      document.getElementById('project-modal').classList.remove('hidden');
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+    }
+
+    // Cerrar modal al hacer clic fuera o presionar Escape
+    document.getElementById('project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProjectModal();
+    });
+
+    // Copiar correo al portapapeles
+    function copyEmail() {
+      const email = 'luismora.mdp@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const badge = document.getElementById('copy-badge');
+      badge.textContent = '¡Copiado!';
+      badge.classList.add('bg-white', 'text-[#1A1A1A]');
+      setTimeout(() => {
+        badge.textContent = 'Copiar';
+        badge.classList.remove('bg-white', 'text-[#1A1A1A]');
+      }, 2000);
+    }
+
+    // Copiar correo desde el ícono rápido en la portada
+    function copyHomeEmail() {
+      const email = 'luismora.mdp@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const toast = document.getElementById('home-copy-toast');
+      if (toast) {
+        toast.classList.remove('opacity-0');
+        setTimeout(() => {
+          toast.classList.add('opacity-0');
+        }, 2500);
+      }
+    }
+
+    // Inicialización según hash de URL (#proyectos o #curriculum)
+    function handleInitialRoute() {
+      renderProjects('all');
+      const hash = window.location.hash.toLowerCase();
+      if (hash === '#proyectos') {
+        navigateTo('projects', false);
+      } else if (hash === '#curriculum') {
+        navigateTo('cv', false);
+      } else {
+        navigateTo('home', false);
+      }
+    }
+
+    window.addEventListener('hashchange', handleInitialRoute);
+    handleInitialRoute();
+  </script>
+</body>
+</html>
