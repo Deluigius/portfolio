@@ -39,13 +39,3 @@ Soy **Luis Mora**, **Data Analyst y Data Scientist** certificado en Coderhouse, 
 
 ---
 
-## Estructura del Repositorio
-
-```text
-portfolio/
-├── index.html                  # Sitio web oficial desplegado en GitHub Pages
-├── 01-spotify-popularidad/     # Notebook, gráficos y README del proyecto Spotify
-├── 02-movilidad-taxis/         # Scripts SQL/Python, tablero y README de Taxis
-├── 03-indicadores-salud-vih/   # Análisis epidemiológico y visualizaciones
-├── 04-juegos-de-mesa/          # Estudio estadístico y segmentación
-└── README.md                   # Documentación general del portfolio
